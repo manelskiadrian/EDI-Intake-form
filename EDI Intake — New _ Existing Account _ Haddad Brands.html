@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<!-- saved from url=(0038)https://haddad-edi-intake.netlify.app/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EDI Intake — New / Existing Account | Haddad Brands</title>
+<link href="./EDI Intake — New _ Existing Account _ Haddad Brands_files/css2" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --page-bg: #f0f2f5;
+    --card-bg: #ffffff;
+    --card-border: #e3e6ec;
+    --input-bg: #f8f9fb;
+    --border: #dde0e6;
+    --accent: #1868db;
+    --accent-soft: #e8f0fe;
+    --heading: #1a1a2e;
+    --text: #2d2d3a;
+    --muted: #8690a2;
+    --label: #5c6578;
+    --navy: #1a1a2e;
+    --dark-blue: #16213e;
+    --deep-blue: #0f3460;
+    --green: #22c55e;
+    --green-bg: #d4edda;
+    --green-text: #155724;
+    --red-bg: #f8d7da;
+    --red-text: #721c24;
+    --pending-bg: #e9ecef;
+    --pending-text: #6c757d;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Header ── */
+  .header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--dark-blue) 50%, var(--deep-blue) 100%);
+    padding: 36px 32px 28px;
+    color: #fff;
+  }
+  .header-inner { max-width: 880px; margin: 0 auto; }
+  .header-badge {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 8px;
+  }
+  .header-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: rgba(255,255,255,0.15); display: flex;
+    align-items: center; justify-content: center; font-size: 18px;
+  }
+  .header-tag {
+    font-size: 12px; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; opacity: 0.7;
+  }
+  .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: 0.6; }
+  .progress-wrap { margin-top: 20px; }
+  .progress-labels {
+    display: flex; justify-content: space-between; margin-bottom: 6px;
+  }
+  .progress-labels span { font-size: 12px; font-weight: 600; }
+  .progress-labels span:first-child { opacity: 0.7; }
+  .progress-bar {
+    height: 5px; border-radius: 3px; background: rgba(255,255,255,0.15);
+  }
+  .progress-fill {
+    height: 100%; border-radius: 3px;
+    background: linear-gradient(90deg, #4fc3f7, #81c784);
+    transition: width 0.4s ease;
+  }
+
+  /* ── Layout ── */
+  .layout {
+    max-width: 880px; margin: 0 auto; padding: 24px 16px 60px;
+    display: flex; gap: 24px;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 180px; flex-shrink: 0; position: sticky; top: 24px; align-self: flex-start;
+  }
+  .sidebar button {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    padding: 10px 14px; border: none; border-radius: 9px;
+    background: transparent; color: var(--muted); font-weight: 500;
+    font-size: 13px; cursor: pointer; text-align: left;
+    font-family: 'DM Sans', sans-serif; margin-bottom: 2px;
+    transition: all 0.15s;
+  }
+  .sidebar button:hover { background: var(--input-bg); }
+  .sidebar button.active {
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  }
+  .sidebar button span.icon { font-size: 15px; }
+
+  /* ── Main ── */
+  .main { flex: 1; min-width: 0; }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: var(--card-bg); border-radius: 14px;
+    border: 1px solid var(--card-border); padding: 28px 28px 20px;
+    margin-bottom: 20px; display: none;
+  }
+  .section-card.active { display: block; }
+  .section-card h2 {
+    font-size: 17px; font-weight: 700; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px; color: var(--heading);
+  }
+  .section-card h2 span.icon { font-size: 20px; }
+
+  /* ── Form Elements ── */
+  .field { margin-bottom: 16px; }
+  .field-label {
+    display: block; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--label); margin-bottom: 6px;
+  }
+  .field-label .req { color: #e25c5c; margin-left: 3px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  input[type="text"], input[type="email"], input[type="url"], input[type="date"], select, textarea {
+    width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+    border-radius: 8px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+    background: var(--input-bg); color: var(--text); outline: none;
+    transition: border-color 0.2s;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  select {
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23888' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+  textarea { resize: vertical; min-height: 100px; }
+
+  /* ── Toggle Buttons ── */
+  .toggle-group { display: flex; gap: 4px; flex-wrap: wrap; }
+  .toggle-btn {
+    padding: 7px 16px; border-radius: 6px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--muted); font-size: 13px;
+    font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all 0.15s;
+  }
+  .toggle-btn.active {
+    border-color: var(--accent); background: var(--accent); color: #fff;
+  }
+
+  /* ── Contact / Comm Rows ── */
+  .row-card {
+    display: grid; gap: 12px; align-items: center;
+    padding: 12px 16px; background: var(--input-bg);
+    border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px;
+  }
+  .row-card-3 { grid-template-columns: 180px 1fr 1fr; }
+  .row-card-4 { grid-template-columns: 170px 1fr 1fr 1fr; }
+  .row-card .role {
+    font-size: 13px; font-weight: 600; color: var(--heading);
+  }
+  .row-card.highlighted { border: 1.5px solid var(--accent); }
+  .row-card.dimmed { opacity: 0.5; }
+
+  /* ── EDI Doc Rows ── */
+  .doc-row {
+    display: grid; grid-template-columns: 190px 120px 1fr; gap: 12px;
+    align-items: center; padding: 12px 16px; background: var(--input-bg);
+    border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px;
+  }
+
+  /* ── Testing Rows ── */
+  .test-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 18px; background: var(--input-bg);
+    border-radius: 10px; border: 1px solid var(--border); margin-bottom: 10px;
+  }
+  .test-row .step-name { font-size: 14px; font-weight: 600; color: var(--heading); }
+  .test-row .right { display: flex; align-items: center; gap: 12px; }
+  .status-pill {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.03em;
+  }
+  .status-pill.yes { background: var(--green-bg); color: var(--green-text); }
+  .status-pill.no { background: var(--red-bg); color: var(--red-text); }
+  .status-pill.pending { background: var(--pending-bg); color: var(--pending-text); }
+
+  /* ── Nav Buttons ── */
+  .nav-buttons {
+    display: flex; justify-content: space-between; margin-top: 12px;
+  }
+  .btn-prev, .btn-next, .btn-submit, .btn-export {
+    padding: 11px 24px; border-radius: 10px; font-size: 14px;
+    font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    border: none; transition: all 0.15s;
+  }
+  .btn-prev {
+    border: 1.5px solid var(--border); background: var(--card-bg);
+    color: var(--text);
+  }
+  .btn-prev:disabled { color: var(--border); cursor: default; }
+  .btn-next { background: var(--accent); color: #fff; }
+  .btn-submit {
+    background: linear-gradient(135deg, #1868db, #0f3460); color: #fff;
+    font-weight: 700; padding: 11px 32px;
+    box-shadow: 0 4px 14px rgba(24,104,219,0.3);
+  }
+  .btn-export {
+    background: var(--green); color: #fff; font-weight: 700;
+    padding: 11px 28px; margin-left: 8px;
+  }
+
+  /* ── Note ── */
+  .note {
+    font-size: 12px; color: var(--muted); margin-top: 12px; font-style: italic;
+  }
+
+  /* ── Abbreviations ── */
+  details { margin-top: 28px; }
+  details summary {
+    font-size: 13px; color: var(--muted); cursor: pointer; font-weight: 600;
+  }
+  .abbrev-box {
+    margin-top: 10px; padding: 16px; background: var(--card-bg);
+    border-radius: 10px; border: 1px solid var(--card-border);
+    font-size: 13px; color: var(--text); line-height: 1.8;
+  }
+
+  /* ── Submitted ── */
+  .submitted-screen {
+    display: none; text-align: center; padding: 60px 40px;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .submitted-screen.active { display: block; }
+  .submitted-screen .big-icon { font-size: 64px; margin-bottom: 16px; }
+  .submitted-screen h1 { font-size: 24px; color: var(--heading); margin-bottom: 8px; }
+  .submitted-screen p { color: var(--text); margin-bottom: 24px; }
+
+  /* ── Conditional Show ── */
+  .conditional { display: none; }
+  .conditional.show { display: block; }
+
+  /* ── Export Modal ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+    z-index: 1000; align-items: center; justify-content: center;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; padding: 32px;
+    max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal h2 { font-size: 18px; margin-bottom: 16px; color: var(--heading); }
+  .modal pre {
+    background: var(--input-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 16px; font-size: 12px;
+    white-space: pre-wrap; word-break: break-all; max-height: 400px;
+    overflow-y: auto; margin-bottom: 16px;
+  }
+  .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+  .modal-actions button {
+    padding: 10px 20px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    border: none;
+  }
+  .btn-copy-data { background: var(--accent); color: #fff; }
+  .btn-download { background: var(--green); color: #fff; }
+  .btn-print { background: var(--heading); color: #fff; }
+  .btn-close-modal { background: var(--input-bg); color: var(--text); border: 1px solid var(--border) !important; }
+
+  /* ── Print ── */
+  @media print {
+    .sidebar, .nav-buttons, .btn-export, .btn-submit, details { display: none !important; }
+    .layout { display: block !important; }
+    .section-card { display: block !important; page-break-inside: avoid; margin-bottom: 16px; }
+    .header { padding: 20px; }
+    .progress-wrap { display: none; }
+    body { background: #fff; }
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 700px) {
+    .sidebar { display: none; }
+    .layout { padding: 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .row-card-3, .row-card-4, .doc-row { grid-template-columns: 1fr; }
+    .header { padding: 24px 16px 20px; }
+    .header h1 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">
+      <div class="header-icon">⚡</div>
+      <span class="header-tag">(IT) ERP — Haddad Brands</span>
+    </div>
+    <h1>EDI Intake — New / Existing Account</h1>
+    <p>Please complete all sections and export when finished</p>
+    <div class="progress-wrap">
+      <div class="progress-labels">
+        <span>Completion</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ LAYOUT ════ -->
+<div class="layout">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" id="sidebar"><button class=""><span class="icon">📋</span> General Info</button><button class=""><span class="icon">👥</span> Contacts</button><button class=""><span class="icon">📡</span> Communication</button><button class=""><span class="icon">📄</span> EDI Scope</button><button class=""><span class="icon">⚙️</span> Setup</button><button class=""><span class="icon">🔗</span> Mapping</button><button class=""><span class="icon">🧪</span> Testing</button><button class="active"><span class="icon">🚀</span> Go-Live</button></nav>
+
+  <!-- Main -->
+  <div class="main" id="mainContent">
+
+    <!-- 1. General Information -->
+    <div class="section-card" data-section="general">
+      <h2><span class="icon">📋</span> General Information</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label">Company / Retailer Name <span class="req">*</span></label>
+          <input type="text" data-field="companyName" placeholder="e.g. Target, Walmart">
+        </div>
+        <div class="field">
+          <label class="field-label">Vendor / Supplier #</label>
+          <input type="text" data-field="vendorSupplierNum" placeholder="Enter ID">
+        </div>
+        <div class="field">
+          <label class="field-label">Account Type <span class="req">*</span></label>
+          <select data-field="accountType">
+            <option value="" disabled="" selected="">Select type...</option>
+            <option>New</option><option>DTC</option><option>Existing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Requested Go-Live Date <span class="req">*</span></label>
+          <input type="date" data-field="goLiveDate">
+        </div>
+        <div class="field">
+          <label class="field-label">Current Date</label>
+          <input type="date" data-field="currentDate">
+        </div>
+      </div>
+      <p class="note">Minimum 6–8 weeks lead time for development</p>
+    </div>
+
+    <!-- 2. Contacts -->
+    <div class="section-card" data-section="contacts">
+      <h2><span class="icon">👥</span> Contact Info</h2>
+      <div id="contactRows">
+      <div class="row-card row-card-3">
+        <span class="role">EDI Support</span>
+        <input type="text" data-contact="EDI Support" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="EDI Support" data-cfield="email" placeholder="Email">
+      </div>
+      <div class="row-card row-card-3">
+        <span class="role">EDI Testing Support</span>
+        <input type="text" data-contact="EDI Testing Support" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="EDI Testing Support" data-cfield="email" placeholder="Email">
+      </div>
+      <div class="row-card row-card-3">
+        <span class="role">IT/Technical (AS2 Support)</span>
+        <input type="text" data-contact="IT/Technical (AS2 Support)" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="IT/Technical (AS2 Support)" data-cfield="email" placeholder="Email">
+      </div>
+      <div class="row-card row-card-3">
+        <span class="role">Business Contact</span>
+        <input type="text" data-contact="Business Contact" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="Business Contact" data-cfield="email" placeholder="Email">
+      </div>
+      <div class="row-card row-card-3">
+        <span class="role">Escalation</span>
+        <input type="text" data-contact="Escalation" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="Escalation" data-cfield="email" placeholder="Email">
+      </div></div>
+    </div>
+
+    <!-- 3. Communication -->
+    <div class="section-card" data-section="comms">
+      <h2><span class="icon">📡</span> Communication Method</h2>
+      <div class="field">
+        <label class="field-label">Primary Method</label>
+        <select data-field="selectedComm" id="commSelect">
+          <option value="" disabled="" selected="">Select method...</option>
+          <option>AS2 (preferred)</option><option>VAN - SPS</option>
+          <option>VAN - Loren DATA</option><option>Other</option>
+        </select>
+      </div>
+      <div id="commRows" style="margin-top:8px">
+      <div class="row-card row-card-4" data-comm-row="AS2 (preferred)">
+        <span class="role">AS2 (preferred)</span>
+        <input type="text" data-comm="AS2 (preferred)" data-cfield="ediId" placeholder="EDI ID &amp; Qualifier">
+        <input type="text" data-comm="AS2 (preferred)" data-cfield="contact" placeholder="Contact Name &amp; Email">
+        <input type="text" data-comm="AS2 (preferred)" data-cfield="notes" placeholder="Notes">
+      </div>
+      <div class="row-card row-card-4" data-comm-row="VAN - SPS">
+        <span class="role">VAN - SPS</span>
+        <input type="text" data-comm="VAN - SPS" data-cfield="ediId" placeholder="EDI ID &amp; Qualifier">
+        <input type="text" data-comm="VAN - SPS" data-cfield="contact" placeholder="Contact Name &amp; Email">
+        <input type="text" data-comm="VAN - SPS" data-cfield="notes" placeholder="Notes">
+      </div>
+      <div class="row-card row-card-4" data-comm-row="VAN - Loren DATA">
+        <span class="role">VAN - Loren DATA</span>
+        <input type="text" data-comm="VAN - Loren DATA" data-cfield="ediId" placeholder="EDI ID &amp; Qualifier">
+        <input type="text" data-comm="VAN - Loren DATA" data-cfield="contact" placeholder="Contact Name &amp; Email">
+        <input type="text" data-comm="VAN - Loren DATA" data-cfield="notes" placeholder="Notes">
+      </div>
+      <div class="row-card row-card-4" data-comm-row="Other">
+        <span class="role">Other</span>
+        <input type="text" data-comm="Other" data-cfield="ediId" placeholder="EDI ID &amp; Qualifier">
+        <input type="text" data-comm="Other" data-cfield="contact" placeholder="Contact Name &amp; Email">
+        <input type="text" data-comm="Other" data-cfield="notes" placeholder="Notes">
+      </div></div>
+    </div>
+
+    <!-- 4. EDI Scope -->
+    <div class="section-card" data-section="scope_edi">
+      <h2><span class="icon">📄</span> EDI Document Scope</h2>
+      <div id="ediDocRows">
+      <div class="doc-row">
+        <span class="role">850 PO</span>
+        <div class="toggle-group" data-toggle="edi_850 PO">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="850 PO" data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>
+      <div class="doc-row">
+        <span class="role">820 Remit Adv.</span>
+        <div class="toggle-group" data-toggle="edi_820 Remit Adv.">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="820 Remit Adv." data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>
+      <div class="doc-row">
+        <span class="role">856 ASN</span>
+        <div class="toggle-group" data-toggle="edi_856 ASN">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="856 ASN" data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>
+      <div class="doc-row">
+        <span class="role">810 Invoice</span>
+        <div class="toggle-group" data-toggle="edi_810 Invoice">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="810 Invoice" data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>
+      <div class="doc-row">
+        <span class="role">852 Sales Advice</span>
+        <div class="toggle-group" data-toggle="edi_852 Sales Advice">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="852 Sales Advice" data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>
+      <div class="doc-row">
+        <span class="role">Other</span>
+        <div class="toggle-group" data-toggle="edi_Other">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="Other" data-efield="version">
+          <option value="" disabled="" selected="">Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div></div>
+      <div class="grid-2" style="margin-top:20px">
+        <div class="field">
+          <label class="field-label">Link to download specs</label>
+          <input type="url" data-field="specsLink" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label class="field-label">Routing guide contact / link</label>
+          <input type="text" data-field="routingGuide" placeholder="URL or contact">
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Setup -->
+    <div class="section-card" data-section="scope_setup">
+      <h2><span class="icon">⚙️</span> Scope / Setup (High-Level)</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label">IT / EDI Owner <span class="req">*</span></label>
+          <input type="text" data-field="itEdiOwner" placeholder="Name">
+        </div>
+        <div class="field">
+          <label class="field-label">Priority <span class="req">*</span></label>
+          <div class="toggle-group" data-toggle="priority">
+            <button class="toggle-btn" data-val="High">High</button>
+            <button class="toggle-btn" data-val="Medium">Medium</button>
+            <button class="toggle-btn" data-val="Low">Low</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">HB Account #</label>
+          <input type="text" data-field="hbAccountNum" placeholder="Account number">
+        </div>
+        <div class="field">
+          <label class="field-label">Existing Relationship</label>
+          <div class="toggle-group" data-toggle="existingRelationship">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Internal Account Setup Needed</label>
+          <div class="toggle-group" data-toggle="internalSetupNeeded">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Implementation Type <span class="req">*</span></label>
+          <div class="toggle-group" data-toggle="implementationType">
+            <button class="toggle-btn" data-val="New">New</button>
+            <button class="toggle-btn" data-val="Enhancement">Enhancement</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Specs Downloaded / Updated</label>
+          <div class="toggle-group" data-toggle="specsDownloaded">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Fulfillment Model</label>
+          <select data-field="fulfillmentModel">
+            <option value="" disabled="" selected="">Select model...</option>
+            <option>DTS</option><option>DTC</option><option>S2M4</option>
+            <option>Replen</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">EDI Provider Assigned</label>
+          <select data-field="ediProviderAssigned">
+            <option value="" disabled="" selected="">Select provider...</option>
+            <option>SPS</option><option>Loren</option><option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">External Partner Setup via 3rd Party</label>
+          <div class="toggle-group" data-toggle="externalPartnerSetup">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:8px">
+        <label class="field-label">Processes in Scope <span class="req">*</span></label>
+        <div class="toggle-group" data-multitoggle="processesInScope">
+          <button class="toggle-btn" data-val="Orders">Orders</button>
+          <button class="toggle-btn" data-val="ASN">ASN</button>
+          <button class="toggle-btn" data-val="Invoice">Invoice</button>
+          <button class="toggle-btn" data-val="Inventory">Inventory</button>
+          <button class="toggle-btn" data-val="Other">Other</button>
+        </div>
+      </div>
+      <div class="conditional" id="partnerPortalField">
+        <div class="field" style="margin-top:12px">
+          <label class="field-label">Partner Portal URL (login user / PW)</label>
+          <input type="url" data-field="partnerPortalUrl" placeholder="https://...">
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Mapping -->
+    <div class="section-card" data-section="mapping">
+      <h2><span class="icon">🔗</span> Mapping Notes</h2>
+      <div class="field">
+        <label class="field-label">Mapping details / notes</label>
+        <textarea data-field="mappingNotes" placeholder="Document any field mapping details, special requirements, or data translation notes..."></textarea>
+      </div>
+    </div>
+
+    <!-- 7. Testing -->
+    <div class="section-card" data-section="testing">
+      <h2><span class="icon">🧪</span> Testing Checklist</h2>
+      <div id="testRows">
+      <div class="test-row">
+        <span class="step-name">Test Ready / Request 850 Test Data</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_Test Ready / Request 850 Test Data">Pending</span>
+          <div class="toggle-group" data-toggle="test_Test Ready / Request 850 Test Data">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="test-row">
+        <span class="step-name">E2E Testing</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_E2E Testing">Pending</span>
+          <div class="toggle-group" data-toggle="test_E2E Testing">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="test-row">
+        <span class="step-name">ASN Validation</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_ASN Validation">Pending</span>
+          <div class="toggle-group" data-toggle="test_ASN Validation">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="test-row">
+        <span class="step-name">UAT</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_UAT">Pending</span>
+          <div class="toggle-group" data-toggle="test_UAT">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="test-row">
+        <span class="step-name">Sign-Off</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_Sign-Off">Pending</span>
+          <div class="toggle-group" data-toggle="test_Sign-Off">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <!-- 8. Go-Live -->
+    <div class="section-card active" data-section="golive">
+      <h2><span class="icon">🚀</span> Go-Live</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label class="field-label">Go-Live Date</label>
+          <input type="date" data-field="goLiveDateFinal">
+        </div>
+        <div class="field">
+          <label class="field-label">Hypercare</label>
+          <div class="toggle-group" data-toggle="hypercare">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="conditional" id="hypercareNotesField">
+        <div class="field" style="margin-top:12px">
+          <label class="field-label">Hypercare Notes</label>
+          <textarea data-field="hypercareNotes" placeholder="Hypercare plan details..." style="min-height:80px"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <div class="nav-buttons">
+      <button class="btn-prev" id="btnPrev">← Previous</button>
+      <div>
+        <button class="btn-next" id="btnNext" style="display: none;">Next →</button>
+        <button class="btn-submit" id="btnSubmit" style="">Export &amp; Submit ✓</button>
+      </div>
+    </div>
+
+    <!-- Abbreviations -->
+    <details style="margin-top:28px">
+      <summary>📖 Abbreviations / Definitions</summary>
+      <div class="abbrev-box">
+        <b>EDI</b> – Electronic Data Interchange &nbsp;|&nbsp;
+        <b>850</b> – Purchase Order &nbsp;|&nbsp;
+        <b>855</b> – PO Acknowledgement &nbsp;|&nbsp;
+        <b>856 / ASN</b> – Advance Shipping Notice &nbsp;|&nbsp;
+        <b>810</b> – Invoice &nbsp;|&nbsp;
+        <b>820</b> – Remittance Advice &nbsp;|&nbsp;
+        <b>846</b> – Inventory &nbsp;|&nbsp;
+        <b>852</b> – Sales Advice &nbsp;|&nbsp;
+        <b>E2E</b> – End-to-End &nbsp;|&nbsp;
+        <b>Mapping</b> – Data field translation between systems &nbsp;|&nbsp;
+        <b>SPS / Loren Data</b> – EDI Providers &nbsp;|&nbsp;
+        <b>AS2</b> – Secure transport protocol &nbsp;|&nbsp;
+        <b>VAN</b> – Value Added Network
+      </div>
+    </details>
+
+  </div>
+</div>
+
+<!-- ════ EXPORT MODAL ════ -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <h2>📤 Export EDI Intake Data</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">
+      Choose how you'd like to share the completed form with Haddad Brands.
+    </p>
+    <pre id="exportPreview"></pre>
+    <div class="modal-actions">
+      <button class="btn-close-modal" onclick="closeModal()">Close</button>
+      <button class="btn-print" onclick="window.print()">🖨 Print</button>
+      <button class="btn-copy-data" onclick="copyData()">📋 Copy to Clipboard</button>
+      <button class="btn-download" onclick="downloadData()">⬇ Download .txt</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Data ──
+const SECTIONS = [
+  { id: "general", label: "General Info", icon: "📋" },
+  { id: "contacts", label: "Contacts", icon: "👥" },
+  { id: "comms", label: "Communication", icon: "📡" },
+  { id: "scope_edi", label: "EDI Scope", icon: "📄" },
+  { id: "scope_setup", label: "Setup", icon: "⚙️" },
+  { id: "mapping", label: "Mapping", icon: "🔗" },
+  { id: "testing", label: "Testing", icon: "🧪" },
+  { id: "golive", label: "Go-Live", icon: "🚀" },
+];
+
+const CONTACTS = [
+  "EDI Support", "EDI Testing Support", "IT/Technical (AS2 Support)",
+  "Business Contact", "Escalation"
+];
+const COMMS = ["AS2 (preferred)", "VAN - SPS", "VAN - Loren DATA", "Other"];
+const EDI_DOCS = [
+  "850 PO", "820 Remit Adv.", "856 ASN", "810 Invoice", "852 Sales Advice", "Other"
+];
+const TEST_STEPS = [
+  "Test Ready / Request 850 Test Data", "E2E Testing",
+  "ASN Validation", "UAT", "Sign-Off"
+];
+
+let activeIdx = 0;
+const toggleState = {};
+const multiToggleState = { processesInScope: [] };
+
+// ── Init ──
+function init() {
+  // Set current date
+  const today = new Date().toISOString().split('T')[0];
+  setTimeout(() => {
+    const cd = document.querySelector('[data-field="currentDate"]');
+    if (cd) cd.value = today;
+  }, 0);
+
+  buildSidebar();
+  buildContacts();
+  buildComms();
+  buildEdiDocs();
+  buildTests();
+  bindToggles();
+  bindMultiToggles();
+  bindInputs();
+  updateNav();
+  updateProgress();
+}
+
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  SECTIONS.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.innerHTML = `<span class="icon">${s.icon}</span> ${s.label}`;
+    btn.className = i === 0 ? 'active' : '';
+    btn.onclick = () => goTo(i);
+    sb.appendChild(btn);
+  });
+}
+
+function buildContacts() {
+  const wrap = document.getElementById('contactRows');
+  CONTACTS.forEach(role => {
+    wrap.innerHTML += `
+      <div class="row-card row-card-3">
+        <span class="role">${role}</span>
+        <input type="text" data-contact="${role}" data-cfield="name" placeholder="Name">
+        <input type="email" data-contact="${role}" data-cfield="email" placeholder="Email">
+      </div>`;
+  });
+}
+
+function buildComms() {
+  const wrap = document.getElementById('commRows');
+  COMMS.forEach(method => {
+    wrap.innerHTML += `
+      <div class="row-card row-card-4" data-comm-row="${method}">
+        <span class="role">${method}</span>
+        <input type="text" data-comm="${method}" data-cfield="ediId" placeholder="EDI ID & Qualifier">
+        <input type="text" data-comm="${method}" data-cfield="contact" placeholder="Contact Name & Email">
+        <input type="text" data-comm="${method}" data-cfield="notes" placeholder="Notes">
+      </div>`;
+  });
+
+  document.getElementById('commSelect').addEventListener('change', function() {
+    const val = this.value;
+    document.querySelectorAll('[data-comm-row]').forEach(row => {
+      row.classList.remove('highlighted', 'dimmed');
+      if (row.dataset.commRow === val) row.classList.add('highlighted');
+      else if (val) row.classList.add('dimmed');
+    });
+    updateProgress();
+  });
+}
+
+function buildEdiDocs() {
+  const wrap = document.getElementById('ediDocRows');
+  EDI_DOCS.forEach(doc => {
+    wrap.innerHTML += `
+      <div class="doc-row">
+        <span class="role">${doc}</span>
+        <div class="toggle-group" data-toggle="edi_${doc}">
+          <button class="toggle-btn" data-val="Yes">Yes</button>
+          <button class="toggle-btn" data-val="No">No</button>
+        </div>
+        <select data-edidoc="${doc}" data-efield="version">
+          <option value="" disabled selected>Version...</option>
+          <option>4010</option><option>5010</option><option>Other</option>
+        </select>
+      </div>`;
+  });
+}
+
+function buildTests() {
+  const wrap = document.getElementById('testRows');
+  TEST_STEPS.forEach(step => {
+    wrap.innerHTML += `
+      <div class="test-row">
+        <span class="step-name">${step}</span>
+        <div class="right">
+          <span class="status-pill pending" data-pill="test_${step}">Pending</span>
+          <div class="toggle-group" data-toggle="test_${step}">
+            <button class="toggle-btn" data-val="Yes">Yes</button>
+            <button class="toggle-btn" data-val="No">No</button>
+          </div>
+        </div>
+      </div>`;
+  });
+}
+
+// ── Toggle Logic ──
+function bindToggles() {
+  document.querySelectorAll('[data-toggle]').forEach(group => {
+    const key = group.dataset.toggle;
+    group.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        toggleState[key] = btn.dataset.val;
+
+        // Conditional fields
+        if (key === 'externalPartnerSetup') {
+          document.getElementById('partnerPortalField').classList.toggle('show', btn.dataset.val === 'Yes');
+        }
+        if (key === 'hypercare') {
+          document.getElementById('hypercareNotesField').classList.toggle('show', btn.dataset.val === 'Yes');
+        }
+
+        // Status pills for tests
+        const pill = document.querySelector(`[data-pill="${key}"]`);
+        if (pill) {
+          pill.textContent = btn.dataset.val;
+          pill.className = 'status-pill ' + (btn.dataset.val === 'Yes' ? 'yes' : 'no');
+        }
+
+        updateProgress();
+      });
+    });
+  });
+}
+
+function bindMultiToggles() {
+  document.querySelectorAll('[data-multitoggle]').forEach(group => {
+    const key = group.dataset.multitoggle;
+    if (!multiToggleState[key]) multiToggleState[key] = [];
+    group.querySelectorAll('.toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.val;
+        const arr = multiToggleState[key];
+        const idx = arr.indexOf(val);
+        if (idx > -1) { arr.splice(idx, 1); btn.classList.remove('active'); }
+        else { arr.push(val); btn.classList.add('active'); }
+        updateProgress();
+      });
+    });
+  });
+}
+
+function bindInputs() {
+  document.querySelectorAll('input, select, textarea').forEach(el => {
+    el.addEventListener('input', updateProgress);
+    el.addEventListener('change', updateProgress);
+  });
+}
+
+// ── Navigation ──
+function goTo(idx) {
+  activeIdx = idx;
+  document.querySelectorAll('.section-card').forEach((s, i) => {
+    s.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.sidebar button').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  updateNav();
+}
+
+function updateNav() {
+  document.getElementById('btnPrev').disabled = activeIdx === 0;
+  const isLast = activeIdx === SECTIONS.length - 1;
+  document.getElementById('btnNext').style.display = isLast ? 'none' : '';
+  document.getElementById('btnSubmit').style.display = isLast ? '' : 'none';
+}
+
+document.getElementById('btnPrev').onclick = () => goTo(activeIdx - 1);
+document.getElementById('btnNext').onclick = () => goTo(activeIdx + 1);
+document.getElementById('btnSubmit').onclick = openExportModal;
+
+// ── Progress ──
+function updateProgress() {
+  let filled = 0, total = 0;
+  // General required
+  total += 3;
+  if (gv('companyName')) filled++;
+  if (gv('accountType')) filled++;
+  if (gv('goLiveDate')) filled++;
+  // Contacts
+  total += 5;
+  CONTACTS.forEach(r => {
+    const n = document.querySelector(`[data-contact="${r}"][data-cfield="name"]`);
+    const e = document.querySelector(`[data-contact="${r}"][data-cfield="email"]`);
+    if (n && e && n.value && e.value) filled++;
+  });
+  // Comm
+  total += 1;
+  if (gv('selectedComm')) filled++;
+  // EDI docs
+  total += EDI_DOCS.length;
+  EDI_DOCS.forEach(d => { if (toggleState[`edi_${d}`]) filled++; });
+  // Setup
+  total += 4;
+  if (gv('itEdiOwner')) filled++;
+  if (toggleState.priority) filled++;
+  if (toggleState.implementationType) filled++;
+  if (multiToggleState.processesInScope.length) filled++;
+
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('progressPct').textContent = pct + '%';
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function gv(field) {
+  const el = document.querySelector(`[data-field="${field}"]`);
+  return el ? el.value : '';
+}
+
+// ── Export ──
+function collectData() {
+  const data = {};
+
+  // General
+  data["1. General Information"] = {
+    "Company/Retailer Name": gv('companyName'),
+    "Vendor/Supplier #": gv('vendorSupplierNum'),
+    "Account Type": gv('accountType'),
+    "Requested Go-Live Date": gv('goLiveDate'),
+    "Current Date": gv('currentDate'),
+  };
+
+  // Contacts
+  const contacts = {};
+  CONTACTS.forEach(r => {
+    const n = document.querySelector(`[data-contact="${r}"][data-cfield="name"]`);
+    const e = document.querySelector(`[data-contact="${r}"][data-cfield="email"]`);
+    contacts[r] = { Name: n?.value || '', Email: e?.value || '' };
+  });
+  data["2. Contact Info"] = contacts;
+
+  // Comms
+  const comms = { "Primary Method": gv('selectedComm') };
+  COMMS.forEach(m => {
+    const eid = document.querySelector(`[data-comm="${m}"][data-cfield="ediId"]`);
+    const con = document.querySelector(`[data-comm="${m}"][data-cfield="contact"]`);
+    const notes = document.querySelector(`[data-comm="${m}"][data-cfield="notes"]`);
+    comms[m] = {
+      "EDI ID & Qualifier": eid?.value || '',
+      "Contact": con?.value || '',
+      "Notes": notes?.value || ''
+    };
+  });
+  data["3. Communication Method"] = comms;
+
+  // EDI Docs
+  const docs = {};
+  EDI_DOCS.forEach(d => {
+    const ver = document.querySelector(`[data-edidoc="${d}"]`);
+    docs[d] = {
+      Mandatory: toggleState[`edi_${d}`] || '',
+      Version: ver?.value || ''
+    };
+  });
+  docs["Specs Link"] = gv('specsLink');
+  docs["Routing Guide"] = gv('routingGuide');
+  data["4. EDI Scope"] = docs;
+
+  // Setup
+  data["5. Scope/Setup"] = {
+    "IT/EDI Owner": gv('itEdiOwner'),
+    "Priority": toggleState.priority || '',
+    "HB Account #": gv('hbAccountNum'),
+    "Existing Relationship": toggleState.existingRelationship || '',
+    "Internal Account Setup Needed": toggleState.internalSetupNeeded || '',
+    "Implementation Type": toggleState.implementationType || '',
+    "Specs Downloaded/Updated": toggleState.specsDownloaded || '',
+    "Processes in Scope": multiToggleState.processesInScope.join(', '),
+    "Fulfillment Model": gv('fulfillmentModel'),
+    "EDI Provider Assigned": gv('ediProviderAssigned'),
+    "External Partner Setup": toggleState.externalPartnerSetup || '',
+    "Partner Portal URL": gv('partnerPortalUrl'),
+  };
+
+  // Mapping
+  data["6. Mapping Notes"] = gv('mappingNotes');
+
+  // Testing
+  const tests = {};
+  TEST_STEPS.forEach(s => { tests[s] = toggleState[`test_${s}`] || 'Pending'; });
+  data["7. Testing"] = tests;
+
+  // Go-Live
+  data["8. Go-Live"] = {
+    "Go-Live Date": gv('goLiveDateFinal'),
+    "Hypercare": toggleState.hypercare || '',
+    "Hypercare Notes": gv('hypercareNotes'),
+  };
+
+  return data;
+}
+
+function formatDataAsText(data) {
+  const lines = [];
+  lines.push('═══════════════════════════════════════════');
+  lines.push('  EDI INTAKE — NEW / EXISTING ACCOUNT');
+  lines.push('  Haddad Brands');
+  lines.push('  Generated: ' + new Date().toLocaleString());
+  lines.push('═══════════════════════════════════════════\n');
+
+  for (const [section, content] of Object.entries(data)) {
+    lines.push(`── ${section} ──`);
+    if (typeof content === 'string') {
+      lines.push('  ' + (content || '(empty)'));
+    } else {
+      for (const [k, v] of Object.entries(content)) {
+        if (typeof v === 'object' && v !== null) {
+          const vals = Object.entries(v).map(([fk, fv]) => `${fk}: ${fv || '-'}`).join('  |  ');
+          lines.push(`  ${k}:  ${vals}`);
+        } else {
+          lines.push(`  ${k}: ${v || '-'}`);
+        }
+      }
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+function openExportModal() {
+  const data = collectData();
+  document.getElementById('exportPreview').textContent = formatDataAsText(data);
+  document.getElementById('exportModal').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('exportModal').classList.remove('active');
+}
+
+function copyData() {
+  const text = document.getElementById('exportPreview').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.btn-copy-data');
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = '📋 Copy to Clipboard', 2000);
+  });
+}
+
+function downloadData() {
+  const text = document.getElementById('exportPreview').textContent;
+  const company = gv('companyName') || 'Unknown';
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `EDI_Intake_${company.replace(/\s+/g, '_')}_${new Date().toISOString().split('T')[0]}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// Close modal on overlay click
+document.getElementById('exportModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+init();
+</script>
+
+
+
+</body></html>
